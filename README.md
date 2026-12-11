@@ -2,7 +2,8 @@
 
 [MessyDesk](https://github.com/OSC-JYU/MessyDesk) service for [Indra OCR](https://github.com/datalab-to/indra): CPU-only OCR for images and PDFs.
 
-Crunchers: `ocr_markdown`, `ocr_text`, `ocr_json` (see [help/index.md](help/index.md)).
+Image crunchers: `ocr_markdown`, `ocr_text`, `ocr_json`. PDF crunchers: `pdf_markdown`,
+`pdf_text`, `pdf_json` (see [help/index.md](help/index.md)).
 
 Adapter: `elg` (HTTP). Port: 9013. Python 3.10+ is required by `indra-ocr`.
 

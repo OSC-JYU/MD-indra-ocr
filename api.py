@@ -191,6 +191,9 @@ TASKS = {
     "ocr_markdown": ("md", "ocr.md"),
     "ocr_text": ("text", "ocr.txt"),
     "ocr_json": ("json", "ocr.json"),
+    "pdf_markdown": ("md", "ocr.md"),
+    "pdf_text": ("text", "ocr.txt"),
+    "pdf_json": ("json", "ocr.json"),
 }
 
 

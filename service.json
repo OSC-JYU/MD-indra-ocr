@@ -8,7 +8,7 @@
 
   "local_url": "http://localhost:9013",
 
-  "supported_types": ["image"],
+  "supported_types": ["image", "pdf", "original-pdf"],
   "supported_formats": ["png", "jpg", "jpeg", "tiff", "tif", "bmp", "webp", "pdf"],
 
   "tasks": {
@@ -16,6 +16,61 @@
       "name": "Image to Markdown",
       "description": "Recognise text and page layout (headings, lists, tables) and write it as Markdown",
       "behaviour": "one-to-one",
+      "supported_types": ["image"],
+      "params": {
+        "math": false,
+        "keep_furniture": false
+      },
+      "params_help": {
+        "math": {
+          "name": "Math as LaTeX",
+          "help": "Write formulas as LaTeX. Slower on pages with math.",
+          "display": "checkbox",
+          "default": false
+        },
+        "keep_furniture": {
+          "name": "Keep page headers and footers",
+          "help": "Keep running headers, footers and page numbers in the Markdown.",
+          "display": "checkbox",
+          "default": false
+        }
+      }
+    },
+    "ocr_text": {
+      "name": "Image to text",
+      "description": "Recognise text and write it as plain text, one line per detected line in reading order",
+      "behaviour": "one-to-one",
+      "supported_types": ["image"]
+    },
+    "ocr_json": {
+      "name": "Image to OCR data (JSON)",
+      "description": "Recognise text and write lines, bounding boxes, layout blocks and confidences as JSON",
+      "behaviour": "one-to-one",
+      "supported_types": ["image"],
+      "params": {
+        "math": false,
+        "keep_furniture": false
+      },
+      "params_help": {
+        "math": {
+          "name": "Math as LaTeX",
+          "help": "Write formulas as LaTeX. Slower on pages with math.",
+          "display": "checkbox",
+          "default": false
+        },
+        "keep_furniture": {
+          "name": "Keep page headers and footers",
+          "help": "Keep running headers, footers and page numbers in the Markdown field.",
+          "display": "checkbox",
+          "default": false
+        }
+      }
+    },
+    "pdf_markdown": {
+      "name": "PDF to Markdown",
+      "description": "Extract text and page layout (headings, lists, tables) from a PDF and write it as Markdown",
+      "behaviour": "one-to-one",
+      "supported_types": ["pdf", "original-pdf"],
       "params": {
         "mode": "auto",
         "math": false,
@@ -25,7 +80,7 @@
       "params_help": {
         "mode": {
           "name": "PDF text source",
-          "help": "For PDFs: use the embedded text layer where it is reliable and OCR the rest (automatic), always OCR every page, or only use the embedded text. Images are always OCRed.",
+          "help": "Use reliable embedded text and OCR the rest, always OCR every page, or only use the embedded text.",
           "display": "dropdown",
           "default": "auto",
           "values": {
@@ -54,10 +109,11 @@
         }
       }
     },
-    "ocr_text": {
-      "name": "Image to text",
-      "description": "Recognise text and write it as plain text, one line per detected line in reading order",
+    "pdf_text": {
+      "name": "PDF to text",
+      "description": "Extract text from a PDF and write it as plain text, one line per detected line in reading order",
       "behaviour": "one-to-one",
+      "supported_types": ["pdf", "original-pdf"],
       "params": {
         "mode": "auto",
         "max_pages": 0
@@ -65,7 +121,7 @@
       "params_help": {
         "mode": {
           "name": "PDF text source",
-          "help": "For PDFs: use the embedded text layer where it is reliable and OCR the rest (automatic), always OCR every page, or only use the embedded text. Images are always OCRed.",
+          "help": "Use reliable embedded text and OCR the rest, always OCR every page, or only use the embedded text.",
           "display": "dropdown",
           "default": "auto",
           "values": {
@@ -82,10 +138,11 @@
         }
       }
     },
-    "ocr_json": {
-      "name": "Image to OCR data (JSON)",
-      "description": "Recognise text and write lines, bounding boxes, layout blocks and confidences as JSON",
+    "pdf_json": {
+      "name": "PDF to OCR data (JSON)",
+      "description": "Extract text, lines, bounding boxes, layout blocks and confidences from a PDF as JSON",
       "behaviour": "one-to-one",
+      "supported_types": ["pdf", "original-pdf"],
       "params": {
         "mode": "auto",
         "math": false,
@@ -95,7 +152,7 @@
       "params_help": {
         "mode": {
           "name": "PDF text source",
-          "help": "For PDFs: use the embedded text layer where it is reliable and OCR the rest (automatic), always OCR every page, or only use the embedded text. Images are always OCRed.",
+          "help": "Use reliable embedded text and OCR the rest, always OCR every page, or only use the embedded text.",
           "display": "dropdown",
           "default": "auto",
           "values": {

@@ -6,19 +6,23 @@ The **MD-indra-ocr** service uses **[Indra OCR](https://github.com/datalab-to/in
 
 ## Available Crunchers
 
-### `ocr_markdown` — Image to Markdown
-Recognises the text and the page layout, and writes Markdown with headings, lists and tables. Multi-page PDFs become one Markdown file.
+### Images: `ocr_markdown`, `ocr_text`, `ocr_json`
+Images are always OCRed. Choose Markdown for headings, lists and tables; text for plain text in
+reading order; or JSON for lines, bounding boxes, layout blocks and confidences.
 
-* **PDF text source** — *Automatic* (default) uses the PDF's embedded text where it is reliable and OCRs the rest. *Always OCR* ignores the embedded text. *Embedded text only* never runs OCR. Images are always OCRed.
-* **Math as LaTeX** — writes formulas as `$...$`. Slower on pages with math.
-* **Keep page headers and footers** — off by default.
-* **Max pages** — read only the first N pages of a PDF (0 = all).
+### PDFs: `pdf_markdown`, `pdf_text`, `pdf_json`
+Choose Markdown, text or JSON output. Multi-page PDFs become a single output file.
 
-### `ocr_text` — Image to text
-Writes plain text, one line per detected line, in reading order.
+* **PDF text source** — *Automatic* (default) uses reliable embedded text and OCRs the rest.
+  *Always OCR* ignores embedded text; *Embedded text only* never runs OCR.
+* **Max pages** — read only the first N pages (0 = all).
 
-### `ocr_json` — Image to OCR data (JSON)
-Writes one JSON object with a `pages` list. Each page has `lines` (text, box, confidence), layout `blocks` (label, box, text), the Markdown, rotation and timings. Useful when you need positions or confidences.
+For Markdown and JSON, **Math as LaTeX** writes formulas as `$...$` (slower on pages with math),
+and **Keep page headers and footers** retains running headers, footers and page numbers.
+JSON has a `pages` list with lines, layout blocks, Markdown, rotation and timings.
+
+Run image and PDF tasks on separate sets. For a mixed set, MessyDesk currently sends every file
+in the set to the selected task.
 
 ## Limits
 * Handwriting is supported but less accurate than printed text.
